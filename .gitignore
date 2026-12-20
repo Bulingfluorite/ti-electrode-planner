@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Test / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Workspace outputs, data and model artifacts
+ti_workspace/
+ti_workspace_*/
+results/
+results_*/
+outputs/
+runs/
+*.h5
+*.hdf5
+*.npz
+*.nii
+*.nii.gz
+*.msh
+*.stl
+*.mat
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.log
+
+# Local secrets
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

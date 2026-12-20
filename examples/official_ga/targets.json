@@ -1,0 +1,46 @@
+{
+  "schema": "ti_planner.targets.v1",
+  "defaults": {
+    "labels_pattern": "{label_root}/{sid}_aal3v1.npz",
+    "voxel_pattern": "{voxel_root}/{sid}/voxel_gm.h5",
+    "labels_key": "labels"
+  },
+  "targets": [
+    {
+      "name": "M1_L",
+      "kind": "aal",
+      "labels": [1],
+      "description": "AAL3v1 Precentral_L (existing cortical target M1_L)"
+    },
+    {
+      "name": "DLPFC_L",
+      "kind": "aal",
+      "labels": [5],
+      "description": "AAL3v1 Frontal_Mid_2_L (existing cortical target DLPFC_L)"
+    },
+    {
+      "name": "SMA_L",
+      "kind": "aal",
+      "labels": [15],
+      "description": "AAL3v1 Supp_Motor_Area_L (existing cortical target SMA_L)"
+    },
+    {
+      "name": "rHC_deep",
+      "kind": "aal",
+      "labels": [42],
+      "description": "AAL3v1 Hippocampus_R (existing deep target; official ROI=42)"
+    },
+    {
+      "name": "lHC_deep",
+      "kind": "aal",
+      "labels": [41],
+      "description": "AAL3v1 Hippocampus_L (new deep target example 1)"
+    },
+    {
+      "name": "rAmyg_deep",
+      "kind": "aal",
+      "labels": [46],
+      "description": "AAL3v1 Amygdala_R (new deep target example 2)"
+    }
+  ]
+}

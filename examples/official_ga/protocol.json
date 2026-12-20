@@ -1,0 +1,44 @@
+{
+  "schema": "ti_planner.official_protocol.v1",
+  "description": "Example protocol: official Stoupis GA vs ti-planner GA under the official ratio*10000 objective, 6 AAL targets x 30 subjects x 8 paired seeds.",
+  "target_spec": "targets.json",
+  "subjects": [
+    "559053", "102311", "257946", "195041", "459453",
+    "299154", "159340", "519950", "102816", "151829",
+    "100610", "104416", "128935", "135629", "135932",
+    "139435", "150928", "151930", "153429", "155938",
+    "159239", "159441", "165941", "169545", "175439",
+    "178950", "188549", "189450", "189652", "192035"
+  ],
+  "arms": ["official", "tool"],
+  "seeds": 8,
+  "gens": 25,
+  "pop": 100,
+  "seed_base": 20261218,
+  "seed_formula": "seed = seed_base + 1000*sid_index + 17*seed_index",
+  "objective": {
+    "name": "official_stoupis_ratio_x10000",
+    "total_current_mA": 2.0,
+    "i_lo_mA": 0.5,
+    "i_step_mA": 0.05,
+    "threshold_V_per_m": 0.2,
+    "fitness": "roi_mean / sum_{AAL labels not excluded} region_mean * 10000",
+    "penalty_if_no_current_passes": "100*(threshold - mean(max_TI_ROI))^2 + 1000; raw = min(fitness) - penalty",
+    "duplicate_electrode_penalty": "100*(n_unique-4)^2 + 10000",
+    "official_objective": "-round(raw, 2)"
+  },
+  "ga_parameters": {
+    "official": {
+      "pop": 100, "max_num_iteration": 25,
+      "mutation_probability": 0.4, "elit_ratio": 0.01,
+      "crossover_probability": 0.5, "parents_portion": 0.1,
+      "crossover_type": "uniform", "bounds": [0, 74]
+    },
+    "tool": {
+      "pop": 100, "gens": 26,
+      "mutation": 0.4, "elite": 0.05,
+      "crossover": 0.5, "parents": 0.2,
+      "pattern": "any", "pool": "original_75"
+    }
+  }
+}
